@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Гүйцэтгэлийн Төлөвлөгөөний Мэдээлэл Боловсруулах Систем</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-900:#0F2136;
+    --navy-800:#16314F;
+    --navy-700:#1E4269;
+    --gold-600:#A9812F;
+    --gold-700:#8C6A24;
+    --paper:#F6F5F1;
+    --panel:#FFFFFF;
+    --line:#DBDCD5;
+    --line-strong:#C4C6BE;
+    --ink:#1E2430;
+    --ink-muted:#5B6472;
+    --success-bg:#EAF3EC;
+    --success-ink:#276B45;
+    --danger-bg:#FBEAE6;
+    --danger-ink:#9C3B23;
+    --radius:4px;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html,body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Noto Sans', 'Segoe UI', sans-serif;
+    font-size:15px;
+    line-height:1.5;
+  }
+
+  .brandbar{
+    background:var(--navy-900);
+    color:#EDEFF2;
+  }
+  .brandbar-inner{
+    max-width:1640px;
+    margin:0 auto;
+    padding:1.4rem 2rem;
+    display:flex;
+    align-items:center;
+    gap:1rem;
+  }
+  .seal{
+    width:46px; height:46px;
+    border:2px solid var(--gold-600);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    flex:0 0 auto;
+  }
+  .seal svg{ width:22px; height:22px; stroke:var(--gold-600); }
+  .brand-text h1{
+    font-family:'PT Serif', serif;
+    font-weight:700;
+    font-size:1.28rem;
+    letter-spacing:.01em;
+  }
+  .brand-text p{
+    color:#AEB8C4;
+    font-size:.82rem;
+    margin-top:.15rem;
+    letter-spacing:.02em;
+  }
+  .brandbar-tag{
+    margin-left:auto;
+    border:1px solid rgba(255,255,255,.25);
+    color:#DCE2E9;
+    font-size:.72rem;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    padding:.35rem .7rem;
+    border-radius:2px;
+    white-space:nowrap;
+  }
+  .rule-gold{ height:3px; background:var(--gold-600); }
+
+  .container{ max-width:1640px; margin:0 auto; padding:2.2rem 2rem 4rem; }
+
+  .panel{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+  }
+
+  .upload-panel{
+    padding:0;
+    margin-bottom:1.6rem;
+  }
+  .upload-panel-head{
+    display:flex; align-items:baseline; justify-content:space-between;
+    padding:1.1rem 1.5rem;
+    border-bottom:1px solid var(--line);
+  }
+  .upload-panel-head h2{
+    font-family:'PT Serif', serif;
+    font-size:1.05rem;
+    font-weight:700;
+  }
+  .upload-panel-head span{
+    color:var(--ink-muted);
+    font-size:.8rem;
+  }
+
+  .dropzone{
+    margin:1.5rem;
+    border:1.5px dashed var(--line-strong);
+    border-radius:var(--radius);
+    padding:2.6rem 2rem;
+    text-align:center;
+    cursor:pointer;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .dropzone:hover, .dropzone.dragover{
+    border-color:var(--navy-700);
+    background:#F1F4F8;
+  }
+  .dropzone-icon{
+    width:52px; height:52px;
+    margin:0 auto 1rem;
+    border-radius:50%;
+    background:#EEF1F5;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .dropzone-icon svg{ width:24px; height:24px; stroke:var(--navy-700); }
+  .dropzone h3{
+    font-size:.98rem;
+    font-weight:600;
+    margin-bottom:.35rem;
+  }
+  .dropzone p.hint{
+    color:var(--ink-muted);
+    font-size:.83rem;
+  }
+
+  .actions-row{
+    display:flex; justify-content:center; align-items:center; gap:.9rem;
+    padding:0 1.5rem 1.6rem;
+  }
+
+  .btn{
+    font-family:inherit;
+    font-size:.88rem;
+    font-weight:600;
+    border-radius:2px;
+    padding:.65rem 1.5rem;
+    cursor:pointer;
+    border:1px solid transparent;
+    transition:opacity .15s ease, background .15s ease;
+    letter-spacing:.01em;
+  }
+  .btn:disabled{ opacity:.55; cursor:not-allowed; }
+  .btn-primary{
+    background:var(--navy-800);
+    color:#fff;
+  }
+  .btn-primary:hover:not(:disabled){ background:var(--navy-700); }
+  .btn-outline{
+    background:#fff;
+    border:1px solid var(--line-strong);
+    color:var(--ink);
+  }
+  .btn-outline:hover:not(:disabled){ background:#F1F1EE; }
+
+  .status-line{
+    display:none;
+    align-items:center;
+    gap:.6rem;
+    justify-content:center;
+    padding:0 1.5rem 1.5rem;
+    color:var(--navy-800);
+    font-size:.86rem;
+    font-weight:500;
+  }
+  .spinner{
+    width:16px; height:16px;
+    border:2px solid var(--line-strong);
+    border-top-color:var(--navy-800);
+    border-radius:50%;
+    animation:spin .8s linear infinite;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+
+  .banner{
+    display:none;
+    margin:0 1.5rem 1.5rem;
+    padding:.85rem 1rem;
+    border-radius:2px;
+    font-size:.86rem;
+    border:1px solid transparent;
+  }
+  .banner.error{ background:var(--danger-bg); color:var(--danger-ink); border-color:#EBC3B7; display:block; }
+  .banner.success{ background:var(--success-bg); color:var(--success-ink); border-color:#BFDCC7; display:block; }
+
+  .results{ display:none; }
+
+  .results-meta{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:1rem 2rem;
+    padding:1.1rem 1.5rem;
+    border-bottom:1px solid var(--line);
+  }
+  .results-meta .file-info h2{
+    font-family:'PT Serif', serif;
+    font-size:1.05rem;
+    font-weight:700;
+  }
+  .results-meta .file-info p{
+    color:var(--ink-muted);
+    font-size:.8rem;
+    margin-top:.2rem;
+  }
+  .metric-group{ display:flex; gap:1.6rem; margin-left:auto; }
+  .metric{ text-align:right; }
+  .metric .num{
+    font-family:'Noto Sans Mono', monospace;
+    font-weight:700;
+    font-size:1.15rem;
+    color:var(--navy-800);
+  }
+  .metric .lbl{
+    font-size:.72rem;
+    color:var(--ink-muted);
+    text-transform:uppercase;
+    letter-spacing:.04em;
+  }
+
+  .export-row{
+    display:flex; gap:.6rem; flex-wrap:wrap;
+    padding:1rem 1.5rem;
+    border-bottom:1px solid var(--line);
+    background:#FAFAF8;
+  }
+  .btn-export{
+    background:#fff;
+    border:1px solid var(--line-strong);
+    color:var(--navy-800);
+    font-size:.8rem;
+    font-weight:600;
+    padding:.45rem 1rem;
+    border-radius:2px;
+    cursor:pointer;
+    display:inline-flex; align-items:center; gap:.4rem;
+  }
+  .btn-export:hover{ background:#EEF1F5; }
+
+  .table-scroll{ overflow-x:auto; }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:.83rem;
+  }
+  thead th{
+    background:var(--navy-900);
+    color:#EAEDF1;
+    text-align:left;
+    font-weight:600;
+    font-size:.74rem;
+    letter-spacing:.02em;
+    text-transform:uppercase;
+    padding:.75rem .9rem;
+    white-space:nowrap;
+    position:sticky; top:0;
+  }
+  tbody td{
+    padding:.65rem .9rem;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+    color:var(--ink);
+  }
+  tbody tr:nth-child(even) td{ background:#FAFAF8; }
+  tbody tr:hover td{ background:#EEF3F7; }
+  td.numcol{
+    font-family:'Noto Sans Mono', monospace;
+    text-align:right;
+    white-space:nowrap;
+  }
+  td.ddcol{
+    font-family:'Noto Sans Mono', monospace;
+    color:var(--ink-muted);
+    text-align:center;
+  }
+
+  .empty-cell{ color:#B7BCC4; }
+
+  footer{
+    max-width:1640px;
+    margin:0 auto;
+    padding:1.4rem 2rem 2.4rem;
+    color:var(--ink-muted);
+    font-size:.78rem;
+    border-top:1px solid var(--line);
+  }
+
+  @media (max-width:720px){
+    .brandbar-tag{ display:none; }
+    .results-meta{ flex-direction:column; align-items:flex-start; }
+    .metric-group{ margin-left:0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="brandbar">
+  <div class="brandbar-inner">
+    <div class="seal">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 3h9l3 3v15H6z"></path>
+        <path d="M15 3v3h3"></path>
+        <path d="M9 12h6M9 15h6M9 9h3"></path>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <h1>Гүйцэтгэлийн Төлөвлөгөөний Мэдээлэл Боловсруулах Систем</h1>
+      <p>PDF хүснэгтийг 11 стандарт ангилалд автоматаар хуваарилна</p>
+    </div>
+    <div class="brandbar-tag">Албан хэрэгцээнд</div>
+  </div>
+</div>
+<div class="rule-gold"></div>
+
+<div class="container">
+
+  <div class="panel upload-panel">
+    <div class="upload-panel-head">
+      <h2>Файл оруулах</h2>
+      <span>Дэмжигдэх формат: PDF</span>
+    </div>
+
+    <div class="dropzone" id="dropZone">
+      <div class="dropzone-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9"></path>
+          <path d="M15 13l-3-3-3 3"></path>
+          <path d="M12 10v9"></path>
+        </svg>
+      </div>
+      <h3 id="fileNameText">PDF файлаа энд чирж оруулна уу, эсвэл дараад сонгоно уу</h3>
+      <p class="hint">Гүйцэтгэлийн төлөвлөгөөний PDF файлууд — баганы нэрс өөр өөр форматтай байсан ч автоматаар танина</p>
+      <input type="file" id="fileInput" accept=".pdf" style="display:none;">
+    </div>
+
+    <div class="actions-row">
+      <button class="btn btn-primary" id="processBtn" disabled>Ангилж боловсруулах</button>
+      <button class="btn btn-outline" id="clearBtn" style="display:none;">Цуцлах</button>
+    </div>
+
+    <div class="status-line" id="loadingLine">
+      <div class="spinner"></div>
+      <span>PDF-ийн хүснэгтийг уншиж, 11 категорид ангилж байна…</span>
+    </div>
+
+    <div class="banner" id="banner"></div>
+  </div>
+
+  <div class="panel results" id="resultSection">
+    <div class="results-meta">
+      <div class="file-info">
+        <h2 id="resultFileName">—</h2>
+        <p id="resultTimestamp"></p>
+      </div>
+      <div class="metric-group">
+        <div class="metric">
+          <div class="num" id="totalRowsCount">0</div>
+          <div class="lbl">Нийт мөр</div>
+        </div>
+        <div class="metric">
+          <div class="num">11</div>
+          <div class="lbl">Категори</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="export-row">
+      <button class="btn-export" data-export="json">JSON татах</button>
+      <button class="btn-export" data-export="csv">CSV татах</button>
+      <button class="btn-export" data-export="excel">Excel татах</button>
+    </div>
+
+    <div class="table-scroll">
+      <table id="resultTable">
+        <thead><tr id="tableHeader"></tr></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  © Гүйцэтгэлийн Төлөвлөгөөний Мэдээлэл Боловсруулах Систем
+</footer>
+
+<script>
+  const NUMERIC_COLS = new Set([
+    "Суурь түвшин",
+    "Хүрэх түвшин (Эхний хагас)",
+    "Хүрэх түвшин (Сүүлийн хагас)"
+  ]);
+  const DD_COL = "Д/д";
+
+  const dropZone   = document.getElementById('dropZone');
+  const fileInput  = document.getElementById('fileInput');
+  const fileNameEl = document.getElementById('fileNameText');
+  const processBtn = document.getElementById('processBtn');
+  const clearBtn   = document.getElementById('clearBtn');
+  const loadingLine= document.getElementById('loadingLine');
+  const banner     = document.getElementById('banner');
+  const resultSec  = document.getElementById('resultSection');
+
+  let selectedFile = null;
+  let currentData = [];
+
+  function showBanner(msg, type){
+    banner.textContent = msg;
+    banner.className = 'banner ' + type;
+  }
+  function hideBanner(){
+    banner.className = 'banner';
+    banner.textContent = '';
+  }
+
+  function setFile(file){
+    if (!file) return;
+    if (!file.name.toLowerCase().endsWith('.pdf')){
+      showBanner('Зөвхөн PDF өргөтгөлтэй файл сонгоно уу.', 'error');
+      return;
+    }
+    selectedFile = file;
+    fileNameEl.textContent = 'Сонгосон файл: ' + file.name;
+    processBtn.disabled = false;
+    clearBtn.style.display = 'inline-block';
+    hideBanner();
+  }
+
+  dropZone.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', e => setFile(e.target.files[0]));
+
+  ['dragenter','dragover'].forEach(evt =>
+    dropZone.addEventListener(evt, e => {
+      e.preventDefault(); e.stopPropagation();
+      dropZone.classList.add('dragover');
+    })
+  );
+  ['dragleave','drop'].forEach(evt =>
+    dropZone.addEventListener(evt, e => {
+      e.preventDefault(); e.stopPropagation();
+      dropZone.classList.remove('dragover');
+    })
+  );
+  dropZone.addEventListener('drop', e => {
+    const file = e.dataTransfer.files && e.dataTransfer.files[0];
+    setFile(file);
+  });
+
+  clearBtn.addEventListener('click', () => {
+    selectedFile = null;
+    fileInput.value = '';
+    fileNameEl.textContent = 'PDF файлаа энд чирж оруулна уу, эсвэл дараад сонгоно уу';
+    processBtn.disabled = true;
+    clearBtn.style.display = 'none';
+    hideBanner();
+  });
+
+  processBtn.addEventListener('click', async () => {
+    if (!selectedFile) return;
+
+    hideBanner();
+    loadingLine.style.display = 'flex';
+    processBtn.disabled = true;
+
+    const formData = new FormData();
+    formData.append('file', selectedFile);
+
+    try {
+      const resp = await fetch('/classify_pdf', { method: 'POST', body: formData });
+      const res = await resp.json();
+
+      loadingLine.style.display = 'none';
+      processBtn.disabled = false;
+
+      if (resp.ok) {
+        currentData = res.data;
+        renderTable(res.categories, res.data, res.filename, res.total_rows);
+        showBanner('Файл амжилттай боловсруулагдлаа.', 'success');
+      } else {
+        showBanner('Алдаа: ' + (res.detail || 'PDF боловсруулж чадсангүй'), 'error');
+      }
+    } catch (err) {
+      loadingLine.style.display = 'none';
+      processBtn.disabled = false;
+      showBanner('Сервертэй холбогдоход алдаа гарлаа: ' + err, 'error');
+    }
+  });
+
+  function renderTable(categories, data, filename, totalRows) {
+    resultSec.style.display = 'block';
+    document.getElementById('resultFileName').textContent = filename || 'Боловсруулсан файл';
+    document.getElementById('resultTimestamp').textContent =
+      'Боловсруулсан огноо: ' + new Date().toLocaleString('mn-MN');
+    document.getElementById('totalRowsCount').textContent = totalRows ?? data.length;
+
+    const headerTr = document.getElementById('tableHeader');
+    headerTr.innerHTML = categories.map(c => `<th>${escapeHtml(c)}</th>`).join('');
+
+    const tbody = document.getElementById('tableBody');
+    tbody.innerHTML = data.map(row => {
+      return '<tr>' + categories.map(c => {
+        const val = row[c];
+        const isNumeric = NUMERIC_COLS.has(c);
+        const isDD = c === DD_COL;
+        const cls = isNumeric ? 'numcol' : (isDD ? 'ddcol' : '');
+        const display = (val === '' || val === null || val === undefined)
+          ? (isNumeric ? '0' : '<span class="empty-cell">—</span>')
+          : escapeHtml(String(val));
+        return `<td class="${cls}">${display}</td>`;
+      }).join('') + '</tr>';
+    }).join('');
+
+    resultSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function escapeHtml(str){
+    return str.replace(/[&<>"']/g, ch => ({
+      '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+    }[ch]));
+  }
+
+  document.querySelectorAll('.btn-export').forEach(btn => {
+    btn.addEventListener('click', () => exportData(btn.dataset.export));
+  });
+
+  async function exportData(type) {
+    if (!currentData || currentData.length === 0) {
+      showBanner('Экспортлох өгөгдөл байхгүй байна.', 'error');
+      return;
+    }
+
+    let endpoint = '/export_csv', ext = 'csv';
+    if (type === 'excel') { endpoint = '/export_excel'; ext = 'xlsx'; }
+    else if (type === 'json') { endpoint = '/export_json'; ext = 'json'; }
+
+    try {
+      const resp = await fetch(endpoint, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ data: currentData })
+      });
+      if (!resp.ok) throw new Error('Экспорт амжилтгүй боллоо');
+      const blob = await resp.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `classified_table.${ext}`;
+      a.click();
+      window.URL.revokeObjectURL(url);
+    } catch (err) {
+      showBanner('Экспортлоход алдаа гарлаа: ' + err, 'error');
+    }
+  }
+</script>
+</body>
+</html>
